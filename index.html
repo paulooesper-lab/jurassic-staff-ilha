@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jurassic Staff: Ilha sem Cercas</title>
+<script>if (/^(localhost$|127\.|192\.168\.|10\.|172\.|[\w-]+\.github\.io$)/.test(location.hostname) && matchMedia("(pointer: coarse)").matches && !/pc/.test(location.search)) location.replace("celular.html" + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jurassic Staff: Ilha sem Cercas">
+<meta property="og:description" content="Jogo de aventura visto de cima, em estilo 16-bit: quatro rangers, uma ilha de dinossauros e um raptor em fuga. Joga no navegador, no PC e no celular.">
+<meta property="og:image" content="https://paulooesper-lab.github.io/jurassic-staff-ilha/img/tela/capa.png">
+<meta property="og:url" content="https://paulooesper-lab.github.io/jurassic-staff-ilha/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="css/estilo.css?v=10">
+</head>
+<body class="pc">
+<main id="tela"><canvas id="jogo" width="426" height="240" aria-label="Jurassic Staff: Ilha sem Cercas"></canvas></main>
+<footer>
+  <span><kbd>W A S D</kbd>anda</span>
+  <span class="so-r"><kbd>Mouse</kbd>mira e atira</span><span class="so-v"><kbd>Mouse</kbd>morde</span>
+  <span class="so-r"><kbd>E</kbd>ação</span><span class="so-v"><kbd>E</kbd>ação e salto</span>
+  <span><kbd>Shift</kbd>corre</span>
+  <span class="so-r"><kbd>Q</kbd>troca a arma</span><span class="so-v"><kbd>Q</kbd>ruge</span>
+  <span><kbd>M</kbd>mapa e missões</span>
+  <span class="so-r"><kbd>R</kbd>suprimento</span><span class="so-v"><kbd>R</kbd>faro</span>
+  <button id="cheia" type="button">Tela cheia (F)</button>
+</footer>
+<script>window.VERSAO = 10;</script>
+<script>addEventListener("error", e => { if (e.target && e.target.tagName === "SCRIPT") window.FALHOU = 1; }, true); window.deNovo = () => { if (!window.FALHOU) return false; let n = 4; try { n = +(sessionStorage.jsi_re || 0) + 1; sessionStorage.jsi_re = n; } catch (e) {} if (n < 4) setTimeout(() => location.reload(), 500); return n < 4; }; // arquivo que não chegou: tenta de novo sozinho</script>
+<script src="js/arte_dados.js?v=10"></script>
+<script src="js/dados.js?v=10"></script>
+<script src="js/sons_dados.js?v=10"></script>
+<script src="js/instrumentos.js?v=10"></script><script src="js/musicas.js?v=10"></script><script src="js/grito_ave.js?v=10"></script>
+<script src="js/audio.js?v=10"></script>
+<script src="js/motor.js?v=10"></script>
+<script src="js/terreno.js?v=10"></script>
+<script src="js/luz.js?v=10"></script>
+<script src="js/gente.js?v=10"></script>
+<script src="js/bichos.js?v=10"></script>
+<script src="js/veiculos.js?v=10"></script>
+<script src="js/coisas.js?v=10"></script>
+<script src="js/coisas2.js?v=10"></script>
+<script src="js/coisas3.js?v=10"></script>
+<script src="js/ambiente.js?v=10"></script>
+<script src="js/jogo.js?v=10"></script>
+<script src="js/setores.js?v=10"></script>
+<script src="js/s_resort.js?v=10"></script>
+<script src="js/s_vale.js?v=10"></script>
+<script src="js/s_aviario.js?v=10"></script>
+<script src="js/s_avenida.js?v=10"></script>
+<script src="js/s_especiais.js?v=10"></script>
+<script src="js/s_fugas.js?v=10"></script>
+<script src="js/s_manada.js?v=10"></script>
+<script src="js/s_planicie.js?v=10"></script>
+<script src="js/s_pantano.js?v=10"></script>
+<script src="js/s_aquatica.js?v=10"></script>
+<script src="js/s_piscina.js?v=10"></script>
+<script src="js/s_centro.js?v=10"></script>
+<script src="js/s_lab.js?v=10"></script>
+<script src="js/raptor.js?v=10"></script>
+<script src="js/telas.js?v=10"></script>
+<script>
+(() => {
+  if (window.FALHOU && deNovo()) return;
+  const cheia = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); };
+  const b = document.getElementById("cheia"); b.addEventListener("click", () => { b.blur(); cheia(); }); if (!document.fullscreenEnabled) b.hidden = true;
+  addEventListener("keydown", e => { if (e.code === "KeyF" && !e.repeat) cheia(); });
+  document.addEventListener("fullscreenchange", () => setTimeout(ajustar, 60));
+  if (!deNovo()) { try { sessionStorage.jsi_re = 0; } catch (e) {} Jogo.iniciar(); }
+})();
+</script>
+</body>
+</html>
