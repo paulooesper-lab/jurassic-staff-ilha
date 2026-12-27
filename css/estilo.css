@@ -1,0 +1,52 @@
+/* Jurassic Staff: Ilha sem Cercas: página de PC e página de celular */
+:root { --fundo: #07090f; --plastico: #17191f; --plastico2: #22252e; --linha: #343947; --texto: #c9cedb; --ouro: #ffac34; --verm: #ce1f1f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fundo); color: var(--texto); overflow: hidden; font: 14px/1.4 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+[hidden] { display: none !important; }
+#tela { position: relative; display: grid; place-items: center; overflow: hidden; background: #000; }
+#tela.crt::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .34) 0 calc(var(--px, 3px) * .38), transparent calc(var(--px, 3px) * .5) calc(var(--px, 3px) * .88), rgba(0, 0, 0, .34) var(--px, 3px)), radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .55) 100%); }
+#tela.crt canvas { filter: saturate(1.12) contrast(1.05) brightness(1.12); }
+
+/* PC */
+body.pc { display: grid; grid-template-rows: 1fr auto; }
+body.pc #tela { width: 100vw; height: 100%; min-height: 0; }
+body.pc footer { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; padding: 7px 16px; background: var(--plastico); border-top: 1px solid var(--linha); font-size: 12.5px; }
+body.pc footer kbd { font: 700 11px/1 "Segoe UI", system-ui, sans-serif; color: #fff; background: var(--plastico2); border: 1px solid var(--linha); border-bottom-width: 2px; border-radius: 4px; padding: 3px 6px; margin-right: 5px; }
+body.pc footer button { font: inherit; color: var(--ouro); background: none; border: 1px solid var(--linha); border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+body.pc footer button:hover { border-color: var(--ouro); } body.pc footer button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+:fullscreen footer { display: none !important; } @media (max-height: 520px) { body.pc footer { display: none; } }
+
+/* celular: o jogo em cima e o controle embaixo (em pé) ou dos lados (deitado) */
+body.cel { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; --b: 70px; }
+body.cel[data-botao="0"] { --b: 58px; } body.cel[data-botao="2"] { --b: 82px; }
+#dir, #letras, #barra button { touch-action: none; }
+#dir { position: absolute; width: calc(var(--b) * 2.35); height: calc(var(--b) * 2.35); border-radius: 50%; }
+#dir::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(18, 20, 27, .85) 60%, rgba(40, 44, 56, .85) 61% 100%); }
+#dir svg { position: absolute; inset: 9%; width: 82%; height: 82%; } #dir .braco { fill: #0b0c11; stroke: #474d5e; stroke-width: 1.5; } #dir .seta { fill: #6d748a; }
+#dir[data-v*="c"] .sc, #dir[data-v*="b"] .sb, #dir[data-v*="e"] .se, #dir[data-v*="d"] .sd { fill: var(--ouro); }
+#letras { position: absolute; width: calc(var(--b) * 2.6); height: calc(var(--b) * 2.35); }
+.bt { position: absolute; width: var(--b); height: var(--b); border-radius: 50%; display: grid; place-items: center; font: 800 calc(var(--b) * .34)/1 "Trebuchet MS", system-ui, sans-serif; color: #e9ecf5; background: radial-gradient(circle at 38% 30%, #3b404f, #14161d 70%); border: 2px solid #4a5063; box-shadow: 0 3px 0 #000; pointer-events: none; padding-bottom: calc(var(--b) * .12); }
+.bt::after { content: attr(data-n); position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font: 700 calc(var(--b) * .145)/1 "Trebuchet MS", system-ui, sans-serif; letter-spacing: .04em; color: #aeb6c8; }
+.bt.on { background: radial-gradient(circle at 50% 45%, #ffac34, #ac5700); color: #1a0d00; border-color: #ffcf8a; transform: translateY(2px); box-shadow: 0 1px 0 #000; } .bt.on::after { color: #3a1c00; }
+#bB { right: 0; bottom: calc(var(--b) * .1); width: calc(var(--b) * 1.2); height: calc(var(--b) * 1.2); border-color: #a35a12; } #bA { right: calc(var(--b) * 1.3); bottom: 0; } #bC { right: calc(var(--b) * 1.02); bottom: calc(var(--b) * 1.14); width: calc(var(--b) * .86); height: calc(var(--b) * .86); } #bD { right: 0; bottom: calc(var(--b) * 1.42); width: calc(var(--b) * .82); height: calc(var(--b) * .82); }
+#barra { position: absolute; display: flex; gap: 8px; } #barra button { font: 700 11px/1 "Trebuchet MS", system-ui, sans-serif; letter-spacing: .06em; color: #cdd3e2; background: #1b1e27; border: 1.5px solid #4a5063; border-radius: 999px; min-height: 36px; min-width: 44px; padding: 0 14px; } #mapaB { color: #a9d8ff !important; border-color: #2f5f92 !important; } #supB { color: #ffd2a0 !important; border-color: #a35a12 !important; }
+
+@media (orientation: portrait) {
+  body.cel { background: #14161d; }
+  body.cel #tela { position: absolute; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: min(75vw, 50dvh); border-bottom: 3px solid #343947; }
+  body.cel #controle { position: absolute; left: 0; right: 0; bottom: 0; top: calc(min(75vw, 50dvh) + env(safe-area-inset-top, 0px)); }
+  body.cel { --b: min(72px, 18.5vw); } body.cel[data-botao="0"] { --b: min(60px, 16vw); } body.cel[data-botao="2"] { --b: min(80px, 20vw); }
+  body.cel #controle::before { content: ""; position: absolute; left: 50%; top: 62px; width: min(38vw, 17dvh); aspect-ratio: 150 / 110; transform: translateX(-50%); background: url(../img/tela/logo.png) center / contain no-repeat; image-rendering: pixelated; }
+  body.cel #dir { left: 3vw; bottom: calc(12% + env(safe-area-inset-bottom, 0px)); width: calc(var(--b) * 2.2); height: calc(var(--b) * 2.2); } body.cel #letras { right: 3vw; bottom: calc(12% + env(safe-area-inset-bottom, 0px)); }
+  body.cel #barra { left: 50%; transform: translateX(-50%); top: 14px; }
+}
+@media (orientation: landscape) {
+  body.cel #tela { position: absolute; inset: 0; }
+  body.cel { --b: min(70px, 18.5dvh); } body.cel[data-botao="0"] { --b: min(58px, 15.5dvh); } body.cel[data-botao="2"] { --b: min(84px, 22dvh); }
+  body.cel #controle { position: absolute; inset: 0; pointer-events: none; } body.cel #controle > * { pointer-events: auto; opacity: .76; }
+  body.cel #dir { left: calc(8px + env(safe-area-inset-left, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); } body.cel #letras { right: calc(8px + env(safe-area-inset-right, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  body.cel #barra { left: 50%; transform: translateX(-50%); bottom: calc(5px + env(safe-area-inset-bottom, 0px)); opacity: .62; } body.cel #barra button { min-height: 32px; }
+  body.cel:not([data-tela="jogo"]):not([data-tela="especial"]) #controle > #dir, body.cel:not([data-tela="jogo"]):not([data-tela="especial"]) #controle > #letras { opacity: .28; }
+}/* teclas do raptor */
+.so-v, body.raptor .so-r { display: none; } body.raptor .so-v { display: inline; }
